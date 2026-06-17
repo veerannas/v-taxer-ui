@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 40px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff6b35; /* Orange similar to your design */
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+}
+
+.nav-item:hover {
+  color: #ff6b35;
+}

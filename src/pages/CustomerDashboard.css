@@ -1,0 +1,513 @@
+/* src/pages/CustomerDashboard.css */
+.customer-dashboard {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+ 
+.dashboard-sidebar {
+  width: 280px;
+  background-color: #264653;
+  color: white;
+  padding: 20px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  height: 100%;
+  overflow-y: auto;
+}
+ 
+.sidebar-header h2 {
+  margin: 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #2d5364;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+ 
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0 0;
+}
+ 
+.sidebar-nav li {
+  margin-bottom: 15px;
+}
+ 
+.sidebar-nav a {
+  color: #e9ecef;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+ 
+.sidebar-nav a:hover {
+  background-color: #2d5364;
+  color: #ffffff;
+}
+ 
+.sidebar-nav a.active {
+  background-color: #FF6B35;
+  color: white;
+  font-weight: 600;
+}
+ 
+.sidebar-nav a.active:hover {
+  background-color: #E05D2E;
+}
+ 
+.sidebar-icon {
+  margin-right: 12px;
+  font-size: 1.1rem;
+}
+ 
+.dashboard-content {
+  flex: 1;
+  padding: 30px;
+  background-color: #f8f9fa;
+  margin-left: 280px; /* Match sidebar width */
+  min-height: 100vh;
+}
+ 
+.personal-info-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 60px;
+}
+ 
+.welcome-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-top: 20px;
+}
+ 
+.welcome-header h1 {
+  color: #264653;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+ 
+.personal-info-card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+ 
+.personal-info-card h2 {
+  margin-top: 0;
+  color: #264653;
+  font-size: 1.5rem;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 30px;
+}
+ 
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+ 
+.info-group {
+  margin-bottom: 20px;
+}
+ 
+.info-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #495057;
+  font-size: 0.95rem;
+}
+ 
+.info-group label:after {
+  content: '*';
+  color: #FF6B35;
+  margin-left: 4px;
+}
+ 
+/* Style for required field labels */
+.info-group label[for]:after {
+  content: '*';
+  color: #FF6B35;
+  margin-left: 4px;
+}
+ 
+/* Only show asterisk for required fields */
+.info-group label:not([for]):after {
+  content: '';
+}
+ 
+/* Red asterisk for required fields */
+.required-asterisk {
+  color: #ff0000; /* Bright red */
+  margin-left: 4px;
+}
+ 
+/* Style for read-only email field */
+.read-only-field {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+ 
+ 
+ 
+.info-group input {
+  width: 90%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+}
+ 
+.info-group input:focus {
+  outline: none;
+  border-color: #FF6B35;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+}
+ 
+.update-btn-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+ 
+.update-btn {
+  background-color: #FF6B35;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 120px;
+}
+ 
+/* Dependent table alignment */
+.dependent-table .header-cell,
+.dependent-table .data-cell {
+  flex: 1;
+  min-width: 0; /* Allows columns to shrink properly */
+}
+ 
+.dependent-table .header-cell:last-child,
+.dependent-table .data-cell:last-child {
+  flex: 0 0 80px; /* Fixed width for ADD button column */
+}
+ 
+/* Upload buttons - outline style */
+.upload-btn.outline-btn {
+  background-color: transparent;
+  border: 1px solid #e0e0e0;
+  color: #2c3e50;
+}
+ 
+.upload-btn.outline-btn:hover {
+  background-color: #f8f9fa;
+  border-color: #FF6B35;
+  color: #FF6B35;
+}
+ 
+.upload-btn.outline-btn .upload-icon {
+  color: #2c3e50;
+}
+ 
+.upload-btn.outline-btn:hover .upload-icon {
+  color: #FF6B35;
+}
+ 
+/* Add button styling */
+.add-btn {
+  background-color: #FF6B35;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+ 
+.add-btn:hover {
+  background-color: #e05d2e;
+}
+ 
+.update-btn:hover {
+  background-color: #E05D2E;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+ 
+.update-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+ 
+.success-message {
+  background-color: #4BB543;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 15px;
+  display: inline-block;
+  animation: fadeIn 0.5s;
+}
+ 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+ 
+/* Responsive Design */
+@media (max-width: 768px) {
+  .customer-dashboard {
+    flex-direction: column;
+  }
+ 
+  .dashboard-sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+    padding: 15px;
+  }
+ 
+  .dashboard-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+ 
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+ 
+  .sidebar-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 0 0;
+  }
+ 
+  .sidebar-nav li {
+    margin-bottom: 0;
+  }
+ 
+  .sidebar-nav a {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+ 
+  .sidebar-icon {
+    margin-right: 8px;
+    font-size: 1rem;
+  }
+}
+ 
+@media (max-width: 480px) {
+  .personal-info-card {
+    padding: 20px;
+  }
+ 
+  .welcome-header h1 {
+    font-size: 1.5rem;
+  }
+ 
+  .update-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+ 
+/* Add to src/pages/CustomerDashboard.css */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  position: absolute;
+  bottom: 70px;
+  margin-left: 20px;
+  width: calc(100% - 40px); /* Adjust based on your padding */
+  border-top: none; /* Add this to ensure no top border */
+}
+ 
+/* Add this to remove any potential pseudo-element lines */
+.sidebar-footer::before,
+.sidebar-footer::after {
+  content: none;
+  display: none;
+}
+ 
+ 
+.logout-btn {
+  background: none;
+  border: none;
+  color: #e9ecef;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  width: 90%;
+  cursor: pointer;
+  position: relative; /* Helps with z-index if needed */
+}
+ 
+.logout-btn:hover {
+  background-color: #2d5364;
+  color: #ffffff;
+}
+ 
+.logout-btn .sidebar-icon {
+  margin-right: 12px;
+  font-size: 1.1rem;
+}
+ 
+.loading-message {
+  padding: 15px;
+  background-color: #f8f9fa;
+  color: #264653;
+  text-align: center;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+ 
+.error-message {
+  padding: 15px;
+  background-color: #ffebee;
+  color: #d32f2f;
+  text-align: center;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  border: 1px solid #ef9a9a;
+}
+ 
+ 
+/* Required field asterisk */
+.required-asterisk {
+  color: #ff0000;
+  margin-left: 4px;
+}
+ 
+/* Read-only fields */
+.read-only-field {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+ 
+/* Disabled fields */
+input:disabled {
+  background-color: #f9f9f9;
+  color: #555;
+  border-color: #e0e0e0;
+}
+ 
+/* Button styles */
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 25px;
+}
+ 
+.edit-btn, .update-btn, .cancel-btn {
+  padding: 10px 25px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+ 
+.edit-btn {
+  background-color: #FF6B35;
+  color: white;
+}
+ 
+.update-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+ 
+.cancel-btn {
+  background-color: #FF6B35;
+  color: white;
+}
+ 
+.edit-btn:hover {
+  background-color: #E05D2E;
+}
+ 
+.update-btn:hover {
+  background-color: #45a049;
+}
+ 
+.cancel-btn:hover {
+  background-color: #d32f2f;
+}
+ 
+/* Loading and error messages */
+.loading-message {
+  padding: 15px;
+  background-color: #e3f2fd;
+  color: #1976d2;
+  text-align: center;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+ 
+.error-message {
+  padding: 15px;
+  background-color: #ffebee;
+  color: #d32f2f;
+  text-align: center;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  border: 1px solid #ef9a9a;
+}
+ 
+/* Existing grid styles */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+ 
+.info-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #495057;
+  font-size: 0.95rem;
+}
+ 
+.info-group input {
+  width: 90%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+ 
+.info-group input:focus {
+  outline: none;
+  border-color: #FF6B35;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+}

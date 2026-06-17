@@ -1,0 +1,340 @@
+/* src/components/Header.css */
+:root {
+  --primary-color: #FF6B35;
+  --primary-hover: #E05D2E;
+  --secondary-color: #004E89;
+  --text-color: #292F36;
+  --text-light: #6C757D;
+  --bg-color: rgba(255, 255, 255, 0.98);
+  --bg-solid: #FFFFFF;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+/* Base Styles */
+header {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  line-height: 1;
+}
+
+/* Header Styles */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--bg-solid);
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+  height: 70px;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 100%;
+}
+
+/* Logo Styles */
+.logo {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  z-index: 1001;
+}
+
+.logo-svg {
+  height: 40px;
+  width: auto;
+  transition: var(--transition);
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-item-wrapper {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 1.1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.75rem 0;
+  position: relative;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--text-color);
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.link-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--primary-color);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.nav-link:hover .link-underline,
+.nav-link.active .link-underline {
+  width: 100%;
+}
+
+/* Auth Buttons */
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-left: 1rem;
+  height: 100%;
+  align-items: center;
+}
+
+.login-btn, .signup-btn {
+  padding: 0.5rem 1.25rem;
+  height: 40px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.login-btn {
+  background: transparent;
+  color: var(--text-color);
+  border-color: var(--primary-color);
+}
+
+.login-btn:hover {
+  background: rgba(255, 107, 53, 0.1);
+}
+
+.signup-btn {
+  background: var(--primary-color);
+  color: white;
+}
+
+.signup-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+/* Login Dropdown Styles */
+.login-dropdown-container {
+  position: relative;
+  display: inline-block;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.login-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--bg-solid);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  min-width: 180px;
+  z-index: 1002;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  animation: dropdownFadeIn 0.2s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--text-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dropdown-option:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--primary-color);
+}
+
+.dropdown-icon {
+  font-size: 1rem;
+}
+
+/* Mobile Menu */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 1001;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+}
+
+.menu-icon {
+  position: relative;
+  z-index: 2;
+  color: var(--text-color);
+  transition: var(--transition);
+}
+
+.menu-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 107, 53, 0.1);
+  border-radius: 50%;
+  transition: var(--transition);
+  z-index: 1;
+}
+
+.mobile-menu-btn:hover .menu-circle {
+  background: rgba(255, 107, 53, 0.2);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 1rem;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-solid);
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+    padding: 2rem 1rem;
+    height: calc(100vh - 70px);
+  }
+
+  .nav-links.mobile-open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-link {
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    justify-content: center;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .auth-buttons {
+    margin-left: 0;
+    margin-top: 2rem;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  .login-btn, .signup-btn {
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .login-dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 0.5rem;
+    box-shadow: none;
+  }
+  
+  .dropdown-option {
+    padding: 1rem;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-svg {
+    height: 35px;
+  }
+}

@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongo:
+    image: mongo:6.0
+    container_name: mongodb
+    hostname: vtaxerdb
+    restart: always
+    ports:
+      - "27017-27019:27017-27019"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: vtaxerdb
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: vtaxerdbpass
+    networks:
+      - app-network
+
+  # Spring Boot Backend
+  vtaxer-core:
+    image: vtaxer-core
+    container_name: "vtaxer-core"
+    hostname: "vtaxer-core"
+    restart: on-failure
+    depends_on:
+      - mongo
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://root:vtaxerdbpass@mongo:27017/vtaxerdb
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  # React Frontend (Node 22 + Nginx)
+  vtaxer-ui:
+    image: vtaxer-ui
+    container_name: "vtaxer-ui"
+    hostname: "vtaxer-ui"
+    restart: on-failure
+    depends_on:
+      - "vtaxer-core"
+    ports:
+      - "3000:80"  # React app available at localhost:3000
+    networks:
+      - app-network
+
+volumes:
+  mongo_data:
+
+networks:
+  app-network:
+    driver: bridge

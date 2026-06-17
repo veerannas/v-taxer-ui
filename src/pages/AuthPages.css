@@ -1,0 +1,272 @@
+/* src/pages/AuthPages.css */
+/* Additional styles for RegisterPage */
+/* Admin-specific styles */
+.admin-remember-me {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+ 
+/* Existing remember-forgot can stay the same */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6C757D;
+  cursor: pointer;
+}
+ 
+.forgot-password {
+  background: none;
+  border: none;
+  color: #FF6B35;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  font-size: 0.9rem;
+}
+ 
+.forgot-password:hover {
+  color: #E05D2E;
+  text-decoration: underline;
+}
+.name-fields {
+  display: flex;
+  gap: 1rem;
+}
+ 
+.half-width {
+  flex: 1;
+}
+ 
+.state-select {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  appearance: none;
+  background-color: white;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236C757D%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem top 50%;
+  background-size: 0.65rem auto;
+  transition: all 0.3s ease;
+}
+ 
+.state-select:focus {
+  border-color: #FF6B35;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+}
+
+/* Style for select input in the auth form */
+.auth-form .input-group select {
+  width: 100%;
+  padding: 12px 40px 12px 40px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #333;
+  appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'10'%20viewBox%3D'0%200%2010%2010'%20fill%3D'none'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M1%203L5%207L9%203'%20stroke%3D'%23666'%20stroke-width%3D'2'%20/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 10px;
+  cursor: pointer;
+}
+
+.auth-form .input-group select:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+ 
+@media (max-width: 480px) {
+  .name-fields {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+ 
+  .half-width {
+    width: 100%;
+  }
+}
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+ 
+.auth-container {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+}
+ 
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+ 
+.auth-header h1 {
+  color: #292F36;
+  margin: 1rem 0 0.5rem;
+  font-size: 1.8rem;
+}
+ 
+.auth-header p {
+  color: #6C757D;
+  margin-bottom: 0;
+}
+ 
+.auth-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 107, 53, 0.1);
+  color: #FF6B35;
+}
+ 
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+ 
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+ 
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  color: #6C757D;
+}
+ 
+.auth-form input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+ 
+.auth-form input:focus {
+  border-color: #FF6B35;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+}
+ 
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+ 
+.remember-forgot label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6C757D;
+  cursor: pointer;
+}
+ 
+.forgot-password {
+  background: none;
+  border: none;
+  color: #FF6B35;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  font-size: 0.9rem;
+}
+ 
+.forgot-password:hover {
+  color: #E05D2E;
+  text-decoration: underline;
+}
+ 
+.auth-submit-btn {
+  background: #FF6B35;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+ 
+.auth-submit-btn:hover {
+  background: #E05D2E;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+ 
+.auth-switch {
+  text-align: center;
+  color: #6C757D;
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+}
+ 
+.auth-switch button {
+  background: none;
+  border: none;
+  color: #FF6B35;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  font-size: 0.9rem;
+}
+ 
+.auth-switch button:hover {
+  color: #E05D2E;
+  text-decoration: underline;
+}
+ 
+@media (max-width: 768px) {
+  .auth-container {
+    padding: 1.5rem;
+  }
+ 
+  .auth-header h1 {
+    font-size: 1.5rem;
+  }
+}
